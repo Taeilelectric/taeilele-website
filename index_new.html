@@ -578,8 +578,20 @@ header .logo-light { display: none; }
 header .logo-dark  { display: block; }
 
   /* hero */
-  .hero { position:relative; color:#fff; min-height:680px; display:flex; align-items:center; padding:150px 0 110px;
-    background:linear-gradient(90deg, rgba(14,34,64,.94) 0%, rgba(14,34,64,.82) 50%, rgba(14,34,64,.55) 100%), url('img/slide1.webp') center/cover no-repeat; }
+  .hero { position:relative; color:#fff; min-height:720px; display:flex; align-items:center; padding:150px 0 120px; overflow:hidden; background:var(--navy); }
+  .hero > .wrap { position:relative; z-index:2; }
+  .hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform:scale(1.08); transition:opacity 1.2s ease; }
+  .hero-bg.on { opacity:1; animation:kb 8s ease-out forwards; }
+  @keyframes kb { from{transform:scale(1.08)} to{transform:scale(1)} }
+  .hero::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(14,34,64,.94) 0%, rgba(14,34,64,.8) 50%, rgba(14,34,64,.45) 100%); }
+  .hero-dots { position:absolute; z-index:2; left:0; right:0; bottom:40px; }
+  .hero-dots .wrap { display:flex; gap:10px; align-items:center; }
+  .hero-dots button { width:28px; height:4px; border:0; border-radius:2px; background:rgba(255,255,255,.35); cursor:pointer; padding:0; transition:width .3s, background .3s; }
+  .hero-dots button.on { width:56px; background:var(--accent); }
+  .hero-sub { min-height:3.5em; transition:opacity .4s; }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .hero-bg.on{animation:none} .reveal{opacity:1;transform:none} }
   .hero-txt { max-width:640px; }
   .hero-txt .eyebrow { color:var(--accent); }
   .hero h1 { font-size:46px; line-height:1.3; font-weight:800; margin-bottom:24px; }
@@ -624,11 +636,18 @@ header .logo-dark  { display: block; }
   .biz-card li::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:middle; }
   .biz-card .more { margin-top:auto; }
   /* tech */
-  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
-  .tech { border-top:3px solid var(--navy); padding-top:24px; }
-  .tech .no { font-size:14px; font-weight:700; color:var(--accent-text); margin-bottom:12px; }
-  .tech h3 { font-size:22px; font-weight:700; color:var(--navy); margin-bottom:12px; }
-  .tech p { font-size:15px; line-height:1.7; color:var(--gray); }
+  .tech-sec { background:var(--navy); color:#fff; }
+  .tech-sec .h2 { color:#fff; }
+  .tech-sec .eyebrow { color:var(--accent); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .tech { position:relative; border-radius:14px; overflow:hidden; min-height:420px; display:flex; flex-direction:column; justify-content:flex-end; background:var(--navy2); }
+  .tech img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .tech:hover img { transform:scale(1.06); }
+  .tech::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,24,48,.95) 0%, rgba(10,24,48,.6) 50%, rgba(10,24,48,.15) 100%); }
+  .tech-body { position:relative; z-index:1; padding:32px; }
+  .tech .no { font-size:48px; font-weight:800; color:var(--accent); line-height:1; margin-bottom:16px; }
+  .tech h3 { font-size:24px; font-weight:700; margin-bottom:12px; }
+  .tech p { font-size:15px; line-height:1.7; color:#D3DBE7; }
 
   /* certs */
   .certs-in { display:flex; flex-wrap:wrap; gap:56px; }
@@ -638,8 +657,9 @@ header .logo-dark  { display: block; }
   .cert { border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
   .cert b { display:block; font-size:16px; color:var(--navy); margin-bottom:4px; }
   .cert span { font-size:13px; color:var(--gray); }
-  .cert-logos { margin-top:40px; text-align:center; }
-  .cert-logos img { display:inline-block; max-height:72px; width:auto; }
+  .cert-logos { margin-top:56px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:32px 24px; text-align:center; }
+  .cert-logos img { display:inline-block; width:auto; max-width:100%; max-height:150px; }
+  @media (max-width:560px){ .cert-logos{ padding:20px 12px; } }
 
   /* board + contact */
   .board { padding-top:96px; }
@@ -674,7 +694,8 @@ header .logo-dark  { display: block; }
     .stat:nth-child(-n+2) { border-bottom:1px solid var(--line); }
   }
   @media (max-width:860px) {
-    .grid3, .biz-grid { grid-template-columns:1fr; gap:32px; }
+    .grid3, .biz-grid { grid-template-columns:1fr; gap:24px; }
+    .tech { min-height:340px; }
     .wrap { padding:0 32px; }
     .hero-txt { padding:64px 32px; }
     .hero h1 { font-size:36px; }
@@ -843,6 +864,9 @@ header .logo-dark  { display: block; }
 
 
 <section class="hero">
+  <div class="hero-bg on" style="background-image:url('img/slide1.webp')"></div>
+  <div class="hero-bg" style="background-image:url('img/slide2.webp')"></div>
+  <div class="hero-bg" style="background-image:url('img/slide3.webp')"></div>
   <div class="wrap" style="width:100%">
     <div class="hero-txt">
       <p class="eyebrow">SINCE 2001 · 수배전반 전문 제조</p>
@@ -854,16 +878,17 @@ header .logo-dark  { display: block; }
       </div>
     </div>
   </div>
+  <div class="hero-dots"><div class="wrap"><button class="on" aria-label="슬라이드 1"></button><button aria-label="슬라이드 2"></button><button aria-label="슬라이드 3"></button></div></div>
 </section>
 
-<section>
+<section class="tech-sec">
   <div class="wrap">
     <p class="eyebrow">TECHNOLOGY</p>
     <h2 class="h2" style="margin-bottom:48px">태일전기만의 기술</h2>
     <div class="grid3">
-      <div class="tech"><p class="no">01</p><h3>내진·면진 배전반</h3><p>진동저감장치를 내장해 지진 발생 시에도 전력 공급을 유지합니다. 내진구조 수배전반 특허(제10-2597342호) 보유.</p></div>
-      <div class="tech"><p class="no">02</p><h3>IR 무전원 감시 센서</h3><p>별도 전원 없이 부스바의 온도·단선·결상을 실시간 감지해 전기화재를 예방합니다.</p></div>
-      <div class="tech"><p class="no">03</p><h3>스마트 상태표시 시스템</h3><p>배전반 상태를 화면과 음성 경보로 알려 현장 대응 시간을 줄입니다.</p></div>
+      <div class="tech reveal"><img src="img/about_circle1.webp" alt="" loading="lazy"><div class="tech-body"><p class="no">01</p><h3>내진·면진 배전반</h3><p>진동저감장치를 내장해 지진 발생 시에도 전력 공급을 유지합니다. 내진구조 수배전반 특허(제10-2597342호) 보유.</p></div></div>
+      <div class="tech reveal"><img src="img/about_circle2.webp" alt="" loading="lazy"><div class="tech-body"><p class="no">02</p><h3>IR 무전원 감시 센서</h3><p>별도 전원 없이 부스바의 온도·단선·결상을 실시간 감지해 전기화재를 예방합니다.</p></div></div>
+      <div class="tech reveal"><img src="img/about_circle3.webp" alt="" loading="lazy"><div class="tech-body"><p class="no">03</p><h3>스마트 상태표시 시스템</h3><p>배전반 상태를 화면과 음성 경보로 알려 현장 대응 시간을 줄입니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -878,14 +903,14 @@ header .logo-dark  { display: block; }
         <a href="promo.html" class="more">인증서·특허증 전체보기 →</a>
       </div>
       <div class="certs-grid">
-        <div class="cert"><b>조달청 우수제품</b><span>제2021044호</span></div>
-        <div class="cert"><b>우수조달 공동상표</b><span>배전반·전동기제어반·분전반</span></div>
-        <div class="cert"><b>성능인증</b><span>중소벤처기업부 (23-CBD0450)</span></div>
-        <div class="cert"><b>MAS 다수공급자계약</b><span>폐쇄형배전반 등 3품목</span></div>
-        <div class="cert"><b>ISO 9001 · 14001 · 45001</b><span>품질·환경·안전보건</span></div>
-        <div class="cert"><b>발전5사 정비적격업체</b><span>고압·저압</span></div>
-        <div class="cert"><b>Inno-Biz · 벤처기업</b><span>기술혁신형 중소기업</span></div>
-        <div class="cert"><b>특허 9건</b><span>내진·감시·스마트 배전반</span></div>
+        <div class="cert reveal"><b>조달청 우수제품</b><span>제2021044호</span></div>
+        <div class="cert reveal"><b>우수조달 공동상표</b><span>배전반·전동기제어반·분전반</span></div>
+        <div class="cert reveal"><b>성능인증</b><span>중소벤처기업부 (23-CBD0450)</span></div>
+        <div class="cert reveal"><b>MAS 다수공급자계약</b><span>폐쇄형배전반 등 3품목</span></div>
+        <div class="cert reveal"><b>ISO 9001 · 14001 · 45001</b><span>품질·환경·안전보건</span></div>
+        <div class="cert reveal"><b>발전5사 정비적격업체</b><span>고압·저압</span></div>
+        <div class="cert reveal"><b>Inno-Biz · 벤처기업</b><span>기술혁신형 중소기업</span></div>
+        <div class="cert reveal"><b>특허 9건</b><span>내진·감시·스마트 배전반</span></div>
       </div>
     </div>
     <div class="cert-logos"><img src="img/cert_logos_new.png" alt="인증"></div>
@@ -899,19 +924,19 @@ header .logo-dark  { display: block; }
       <a href="products.html" class="more">제품 전체보기 →</a>
     </div>
     <div class="grid4">
-      <a href="products.html#switchboard" class="card">
+      <a href="products.html#switchboard" class="card reveal">
         <div class="card-img"><img src="img/prod_teukgopap.png" alt="특고압 배전반"></div>
         <div class="card-body"><p class="tag">HIGH VOLTAGE</p><h3>특고압 배전반</h3><p>22.9kV 특고압 수전설비. 내진·면진 설계로 규모 8.3 지진에도 안정적인 전력 공급.</p></div>
       </a>
-      <a href="products.html#switchboard" class="card">
+      <a href="products.html#switchboard" class="card reveal">
         <div class="card-img"><img src="img/prod_jeorap.png" alt="저압 배전반"></div>
         <div class="card-body"><p class="tag">LOW VOLTAGE</p><h3>저압 배전반</h3><p>내진 구조와 스마트 계측으로 각 부하에 안전하게 전력을 분배합니다.</p></div>
       </a>
-      <a href="products.html#switchboard" class="card">
+      <a href="products.html#switchboard" class="card reveal">
         <div class="card-img"><img src="img/prod_motor.png" alt="전동기 제어반"></div>
         <div class="card-body"><p class="tag">MOTOR CONTROL</p><h3>전동기 제어반</h3><p>지진 시에도 기동·정지·보호 기능이 정상 작동하는 내진 설계.</p></div>
       </a>
-      <a href="products.html#switchboard" class="card">
+      <a href="products.html#switchboard" class="card reveal">
         <div class="card-img"><img src="img/prod_bunjeon.png" alt="분전반"></div>
         <div class="card-body"><p class="tag">DISTRIBUTION</p><h3>분전반</h3><p>말단 부하의 전력 공급 안정성을 확보하는 내진 구조 분전반.</p></div>
       </a>
@@ -924,14 +949,14 @@ header .logo-dark  { display: block; }
     <p class="eyebrow">BUSINESS</p>
     <h2 class="h2" style="margin-bottom:40px">공공 사업부터 민간 건설 현장까지</h2>
     <div class="biz-grid">
-      <div class="biz-card">
+      <div class="biz-card reveal">
         <p class="tag">PUBLIC · 관급</p>
         <h3>공공기관 · 조달 납품</h3>
         <p>조달청 우수제품·MAS 등록 제품으로 공공기관 현장에 바로 납품합니다. 착수계·납품계 등 행정 서류까지 사업본부가 직접 대응합니다.</p>
         <ul><li>조달청 우수제품 (제2021044호)</li><li>다수공급자계약(MAS) 3품목</li><li>발전5사 정비적격업체</li></ul>
         <a href="contact.html#inquiry" class="more">관급·조달 문의 →</a>
       </div>
-      <div class="biz-card">
+      <div class="biz-card reveal">
         <p class="tag">PRIVATE · 민수</p>
         <h3>건설사 · 민간 프로젝트</h3>
         <p>아파트·상업시설·공장 등 민간 현장에 맞춤 설계·제작으로 공급합니다. 도면 검토부터 견적, 납기 대응까지 빠르게 진행합니다.</p>
@@ -1121,6 +1146,20 @@ if (subNavBar) {
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMega(); });
 })();
 
+</script>
+<script>
+(function(){
+  var bgs=document.querySelectorAll('.hero-bg'), dots=document.querySelectorAll('.hero-dots button'), cur=0, t;
+  function go(n){ bgs[cur].classList.remove('on'); dots[cur].classList.remove('on'); cur=(n+bgs.length)%bgs.length;
+    var b=bgs[cur]; b.style.animation='none'; b.offsetHeight; b.style.animation=''; b.classList.add('on'); dots[cur].classList.add('on');
+    clearInterval(t); t=setInterval(function(){go(cur+1)},6000); }
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){go(i)}); });
+  t=setInterval(function(){go(cur+1)},6000);
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var i=[].indexOf.call(e.target.parentNode.children,e.target); setTimeout(function(){e.target.classList.add('in')}, (i%4)*90); io.unobserve(e.target);} }); },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 <script src="i18n.js?v=20261130"></script>
 </body>
