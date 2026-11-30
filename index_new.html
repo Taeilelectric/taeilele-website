@@ -79,22 +79,6 @@
   .biz-card ul { list-style:none; display:flex; flex-direction:column; gap:8px; margin:6px 0 10px; font-size:15px; }
   .biz-card li::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:middle; }
   .biz-card .more { margin-top:auto; }
-  /* partners */
-  .partners { background:var(--bg); }
-  .mq-row { position:relative; margin-top:48px; }
-  .mq-label { position:absolute; left:max(64px, calc((100vw - 1440px)/2 + 64px)); top:-28px; font-size:13px; font-weight:700; color:var(--gray); }
-  .mq-row + .mq-row { margin-top:56px; }
-  .mq { overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
-  .mq-track { display:flex; gap:16px; width:max-content; }
-  .mq-track.to-left { animation:mqL 50s linear infinite; }
-  .mq-track.to-right { animation:mqR 40s linear infinite; }
-  .mq:hover .mq-track { animation-play-state:paused; }
-  @keyframes mqL { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-  @keyframes mqR { from{transform:translateX(-50%)} to{transform:translateX(0)} }
-  .logo-tile { flex:0 0 auto; width:200px; height:84px; background:#fff; border:1px solid var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#6B7585; letter-spacing:-0.3px; transition:color .2s, border-color .2s; }
-  .logo-tile:hover { color:var(--navy); border-color:var(--navy); }
-  @media (prefers-reduced-motion:reduce){ .mq-track{animation:none; flex-wrap:wrap; width:auto; padding:0 32px} }
-
   /* tech */
   .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
   .tech { border-top:3px solid var(--navy); padding-top:24px; }
@@ -126,7 +110,7 @@
   .cert-logos img { display:inline-block; max-height:72px; width:auto; }
 
   /* board + contact */
-  .board { padding-top:0; }
+  .board { padding-top:96px; }
   .board-in { display:flex; flex-wrap:wrap; gap:24px; }
   .board-box { flex:1 1 360px; min-width:0; border:1px solid var(--line); border-radius:12px; padding:32px; }
   .board-head { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--navy); padding-bottom:14px; margin-bottom:6px; }
@@ -170,8 +154,6 @@
     .wrap { padding:0 20px; }
     .hero-txt { padding:56px 20px; }
     .biz-card { padding:28px; }
-    .logo-tile { width:150px; height:68px; font-size:15px; }
-    .mq-label { left:20px; }
     .grid4, .certs-grid { grid-template-columns:1fr; }
     .hd .btn { display:none; }
     .hero h1 { font-size:30px; }
@@ -218,39 +200,43 @@
     <div class="hero-img"><img src="img/slide1.webp" alt="태일전기 수배전반"></div>
 </section>
 
-<section class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat"><b>2001</b><span>설립 · 25년 업력</span></div>
-    <div class="stat"><b>9건</b><span>등록 특허 (내진·감시·스마트)</span></div>
-    <div class="stat"><b>우수제품</b><span>조달청 지정 (2021044)</span></div>
-    <div class="stat"><b>발전5사</b><span>정비적격업체 선정 (고압·저압)</span></div>
-  </div>
-</section>
-
-<section class="biz">
+<section>
   <div class="wrap">
-    <p class="eyebrow">BUSINESS</p>
-    <h2 class="h2" style="margin-bottom:40px">공공 사업부터 민간 건설 현장까지</h2>
-    <div class="biz-grid">
-      <div class="biz-card">
-        <p class="tag">PUBLIC · 관급</p>
-        <h3>공공기관 · 조달 납품</h3>
-        <p>조달청 우수제품·MAS 등록 제품으로 공공기관 현장에 바로 납품합니다. 착수계·납품계 등 행정 서류까지 사업본부가 직접 대응합니다.</p>
-        <ul><li>조달청 우수제품 (제2021044호)</li><li>다수공급자계약(MAS) 3품목</li><li>발전5사 정비적격업체</li></ul>
-        <a href="contact.html#inquiry" class="more">관급·조달 문의 →</a>
-      </div>
-      <div class="biz-card">
-        <p class="tag">PRIVATE · 민수</p>
-        <h3>건설사 · 민간 프로젝트</h3>
-        <p>아파트·상업시설·공장 등 민간 현장에 맞춤 설계·제작으로 공급합니다. 도면 검토부터 견적, 납기 대응까지 빠르게 진행합니다.</p>
-        <ul><li>현장 맞춤 설계·제작</li><li>주요 건설사 협력 실적</li><li>전기·소방·정보통신 공사 면허</li></ul>
-        <a href="contact.html#inquiry" class="more">민간 견적 문의 →</a>
-      </div>
+    <p class="eyebrow">TECHNOLOGY</p>
+    <h2 class="h2" style="margin-bottom:48px">태일전기만의 기술</h2>
+    <div class="grid3">
+      <div class="tech"><p class="no">01</p><h3>내진·면진 배전반</h3><p>진동저감장치를 내장해 지진 발생 시에도 전력 공급을 유지합니다. 내진구조 수배전반 특허(제10-2597342호) 보유.</p></div>
+      <div class="tech"><p class="no">02</p><h3>IR 무전원 감시 센서</h3><p>별도 전원 없이 부스바의 온도·단선·결상을 실시간 감지해 전기화재를 예방합니다.</p></div>
+      <div class="tech"><p class="no">03</p><h3>스마트 상태표시 시스템</h3><p>배전반 상태를 화면과 음성 경보로 알려 현장 대응 시간을 줄입니다.</p></div>
     </div>
   </div>
 </section>
 
-<section class="products">
+<section style="background:var(--bg)">
+  <div class="wrap">
+    <div class="certs-in">
+      <div class="certs-txt">
+        <p class="eyebrow">CERTIFICATIONS</p>
+        <h2 class="h2">공인된 품질과 기술력</h2>
+        <p>조달청 우수제품, 성능인증, 국제표준 인증으로 공공·민간 현장이 요구하는 기준을 충족합니다.</p>
+        <a href="promo.html" class="more">인증서·특허증 전체보기 →</a>
+      </div>
+      <div class="certs-grid">
+        <div class="cert"><b>조달청 우수제품</b><span>제2021044호</span></div>
+        <div class="cert"><b>우수조달 공동상표</b><span>배전반·전동기제어반·분전반</span></div>
+        <div class="cert"><b>성능인증</b><span>중소벤처기업부 (23-CBD0450)</span></div>
+        <div class="cert"><b>MAS 다수공급자계약</b><span>폐쇄형배전반 등 3품목</span></div>
+        <div class="cert"><b>ISO 9001 · 14001 · 45001</b><span>품질·환경·안전보건</span></div>
+        <div class="cert"><b>발전5사 정비적격업체</b><span>고압·저압</span></div>
+        <div class="cert"><b>Inno-Biz · 벤처기업</b><span>기술혁신형 중소기업</span></div>
+        <div class="cert"><b>특허 9건</b><span>내진·감시·스마트 배전반</span></div>
+      </div>
+    </div>
+    <div class="cert-logos"><img src="img/cert_logos_new.png" alt="인증"></div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">PRODUCTS</p><h2 class="h2">주요 제품</h2></div>
@@ -277,14 +263,25 @@
   </div>
 </section>
 
-<section>
+<section class="biz" style="background:var(--bg)">
   <div class="wrap">
-    <p class="eyebrow">TECHNOLOGY</p>
-    <h2 class="h2" style="margin-bottom:48px">태일전기만의 기술</h2>
-    <div class="grid3">
-      <div class="tech"><p class="no">01</p><h3>내진·면진 배전반</h3><p>진동저감장치를 내장해 지진 발생 시에도 전력 공급을 유지합니다. 내진구조 수배전반 특허(제10-2597342호) 보유.</p></div>
-      <div class="tech"><p class="no">02</p><h3>IR 무전원 감시 센서</h3><p>별도 전원 없이 부스바의 온도·단선·결상을 실시간 감지해 전기화재를 예방합니다.</p></div>
-      <div class="tech"><p class="no">03</p><h3>스마트 상태표시 시스템</h3><p>배전반 상태를 화면과 음성 경보로 알려 현장 대응 시간을 줄입니다.</p></div>
+    <p class="eyebrow">BUSINESS</p>
+    <h2 class="h2" style="margin-bottom:40px">공공 사업부터 민간 건설 현장까지</h2>
+    <div class="biz-grid">
+      <div class="biz-card">
+        <p class="tag">PUBLIC · 관급</p>
+        <h3>공공기관 · 조달 납품</h3>
+        <p>조달청 우수제품·MAS 등록 제품으로 공공기관 현장에 바로 납품합니다. 착수계·납품계 등 행정 서류까지 사업본부가 직접 대응합니다.</p>
+        <ul><li>조달청 우수제품 (제2021044호)</li><li>다수공급자계약(MAS) 3품목</li><li>발전5사 정비적격업체</li></ul>
+        <a href="contact.html#inquiry" class="more">관급·조달 문의 →</a>
+      </div>
+      <div class="biz-card">
+        <p class="tag">PRIVATE · 민수</p>
+        <h3>건설사 · 민간 프로젝트</h3>
+        <p>아파트·상업시설·공장 등 민간 현장에 맞춤 설계·제작으로 공급합니다. 도면 검토부터 견적, 납기 대응까지 빠르게 진행합니다.</p>
+        <ul><li>현장 맞춤 설계·제작</li><li>주요 건설사 협력 실적</li><li>전기·소방·정보통신 공사 면허</li></ul>
+        <a href="contact.html#inquiry" class="more">민간 견적 문의 →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -298,41 +295,6 @@
       <div class="pcard"><div class="pcard-img"><img src="img/about_circle3.webp" alt="납품 현장"></div><div class="pcard-body"><small>민수 · [연도] · [건설사]</small><b>[현장명]</b><span>[납품 제품]</span></div></div>
       <div class="pcard"><div class="pcard-img"><img src="img/about_circle4.webp" alt="납품 현장"></div><div class="pcard-body"><small>[관급/민수] · [연도] · [발주처]</small><b>[현장명]</b><span>[납품 제품]</span></div></div>
     </div>
-  </div>
-</section>
-
-<section class="partners">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">PARTNERS</p><h2 class="h2">함께하는 고객사</h2></div>
-      <p style="font-size:15px;color:var(--gray)">주요 건설사와 공공기관이 태일전기 제품을 선택했습니다.</p>
-    </div>
-  </div>
-  <div class="mq-row"><span class="mq-label">건설사 · 민간</span><div class="mq"><div class="mq-track to-left"><div class="logo-tile">호반건설</div><div class="logo-tile">우미건설</div><div class="logo-tile">코오롱글로벌</div><div class="logo-tile">DL건설</div><div class="logo-tile">계룡건설</div><div class="logo-tile">한양건설</div><div class="logo-tile">SK에코플랜트</div><div class="logo-tile">포스코건설</div><div class="logo-tile">KCC건설</div><div class="logo-tile">대우건설</div><div class="logo-tile">두산중공업</div><div class="logo-tile">쌍용건설</div><div class="logo-tile">GS리테일</div><div class="logo-tile" aria-hidden="true">호반건설</div><div class="logo-tile" aria-hidden="true">우미건설</div><div class="logo-tile" aria-hidden="true">코오롱글로벌</div><div class="logo-tile" aria-hidden="true">DL건설</div><div class="logo-tile" aria-hidden="true">계룡건설</div><div class="logo-tile" aria-hidden="true">한양건설</div><div class="logo-tile" aria-hidden="true">SK에코플랜트</div><div class="logo-tile" aria-hidden="true">포스코건설</div><div class="logo-tile" aria-hidden="true">KCC건설</div><div class="logo-tile" aria-hidden="true">대우건설</div><div class="logo-tile" aria-hidden="true">두산중공업</div><div class="logo-tile" aria-hidden="true">쌍용건설</div><div class="logo-tile" aria-hidden="true">GS리테일</div></div></div></div>
-  <div class="mq-row"><span class="mq-label">공공기관</span><div class="mq"><div class="mq-track to-right"><div class="logo-tile">한국전력공사</div><div class="logo-tile">한국토지주택공사</div><div class="logo-tile">인천도시공사</div><div class="logo-tile">경기주택도시공사</div><div class="logo-tile">한국수자원공사</div><div class="logo-tile">한국전력공사</div><div class="logo-tile">한국토지주택공사</div><div class="logo-tile">인천도시공사</div><div class="logo-tile">경기주택도시공사</div><div class="logo-tile">한국수자원공사</div><div class="logo-tile" aria-hidden="true">한국전력공사</div><div class="logo-tile" aria-hidden="true">한국토지주택공사</div><div class="logo-tile" aria-hidden="true">인천도시공사</div><div class="logo-tile" aria-hidden="true">경기주택도시공사</div><div class="logo-tile" aria-hidden="true">한국수자원공사</div><div class="logo-tile" aria-hidden="true">한국전력공사</div><div class="logo-tile" aria-hidden="true">한국토지주택공사</div><div class="logo-tile" aria-hidden="true">인천도시공사</div><div class="logo-tile" aria-hidden="true">경기주택도시공사</div><div class="logo-tile" aria-hidden="true">한국수자원공사</div></div></div></div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="certs-in">
-      <div class="certs-txt">
-        <p class="eyebrow">CERTIFICATIONS</p>
-        <h2 class="h2">공인된 품질과 기술력</h2>
-        <p>조달청 우수제품, 성능인증, 국제표준 인증으로 공공·민간 현장이 요구하는 기준을 충족합니다.</p>
-        <a href="promo.html" class="more">인증서·특허증 전체보기 →</a>
-      </div>
-      <div class="certs-grid">
-        <div class="cert"><b>조달청 우수제품</b><span>제2021044호</span></div>
-        <div class="cert"><b>우수조달 공동상표</b><span>배전반·전동기제어반·분전반</span></div>
-        <div class="cert"><b>성능인증</b><span>중소벤처기업부 (23-CBD0450)</span></div>
-        <div class="cert"><b>MAS 다수공급자계약</b><span>폐쇄형배전반 등 3품목</span></div>
-        <div class="cert"><b>ISO 9001 · 14001 · 45001</b><span>품질·환경·안전보건</span></div>
-        <div class="cert"><b>발전5사 정비적격업체</b><span>고압·저압</span></div>
-        <div class="cert"><b>Inno-Biz · 벤처기업</b><span>기술혁신형 중소기업</span></div>
-        <div class="cert"><b>특허 9건</b><span>내진·감시·스마트 배전반</span></div>
-      </div>
-    </div>
-    <div class="cert-logos"><img src="img/cert_logos_new.png" alt="인증"></div>
   </div>
 </section>
 
