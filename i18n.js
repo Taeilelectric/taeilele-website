@@ -396,6 +396,9 @@
 };
   var R = {}; for (var k in D) { if (D[k]) R[D[k].trim()] = k; }
   window.i18nToKo = function(t){ var s=(t||'').replace(/\s+/g,' ').trim(); return R[s] || s; };
+  var st=document.createElement('style');
+  st.textContent='.footer-info{min-width:0}.footer-col{min-width:0!important;flex-shrink:1}.footer-col-value{overflow-wrap:anywhere}';
+  document.head.appendChild(st);
   var KEY = 'taeil_lang';
   var lang = 'ko';
   try { lang = localStorage.getItem(KEY) || 'ko'; } catch(e){}
