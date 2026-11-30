@@ -195,7 +195,7 @@
 "인천광역시 품질우수제품 지정 (2021-20)": "Designated as Incheon quality excellent product (2021-20)",
 "인천교통공사": "Incheon Transit Corp.",
 "인천도시공사": "Incheon Urban Development Corp.",
-"인천시 서구 원당대로 480번길 6-11": "6-11, Wondang-daero 480beon-gil, Seo-gu, Incheon",
+"인천시 검단구 원당대로 480번길 6-11": "6-11, Wondang-daero 480beon-gil, Geomdan-gu, Incheon",
 "인천신용보증재단": "Incheon Credit Guarantee Foundation",
 "인화단결": "and harmony & unity",
 "일자리창출 우수기업 인증서": "Excellent Job-creating Company Certificate",
