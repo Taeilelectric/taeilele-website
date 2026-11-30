@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>태일전기(주) - 원활하고 안전한 전기</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  :root { --navy:#0E2240; --navy2:#16305A; --accent:#F2A93B; --accent-text:#B65F00; --text:#1A2433; --gray:#5B6676; --line:#E3E7ED; --bg:#F5F7FA; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Pretendard','Noto Sans KR',sans-serif; color:var(--text); background:#fff; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 32px; }
+  .eyebrow { font-size:13px; font-weight:700; letter-spacing:2px; color:var(--accent-text); margin-bottom:12px; }
+  .h2 { font-size:36px; font-weight:800; color:var(--navy); line-height:1.3; }
+  section { padding:112px 0; }
+
+  /* header */
+  header { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .hd { display:flex; align-items:center; justify-content:space-between; gap:24px; height:76px; }
+  .hd-logo img { height:44px; width:auto; }
+  .hd nav { display:flex; gap:36px; font-size:16px; font-weight:600; }
+  .hd nav a:hover { color:var(--accent-text); }
+  .hd-right { display:flex; align-items:center; gap:12px; }
+  .lang-switcher { position:relative; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; font-weight:700; padding:8px 12px; border:1px solid #C9D0DA; border-radius:6px; user-select:none; }
+  .lang-dropdown { display:none; position:absolute; top:calc(100% + 6px); right:0; background:#fff; border:1px solid var(--line); border-radius:8px; min-width:130px; box-shadow:0 8px 24px rgba(0,0,0,.1); overflow:hidden; }
+  .lang-switcher.open .lang-dropdown { display:block; }
+  .lang-option { display:block; width:100%; padding:11px 16px; border:0; background:none; text-align:left; font:inherit; font-weight:500; cursor:pointer; }
+  .lang-option:hover, .lang-option.active { color:var(--accent-text); background:#FAFAFA; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:6px; font-weight:700; font-size:15px; transition:opacity .2s, transform .2s; }
+  .btn:hover { opacity:.88; transform:translateY(-1px); }
+  .btn-navy { background:var(--navy); color:#fff; }
+  .btn-accent { background:var(--accent); color:var(--navy); }
+  .btn-line { border:1px solid #6E7F99; color:#fff; }
+  .btn-white { background:#fff; color:var(--navy); }
+  .hd .btn { padding:11px 20px; font-size:14px; }
+
+  /* hero */
+  .hero { background:var(--navy); color:#fff; padding:88px 0; }
+  .hero-in { display:flex; flex-wrap:wrap; align-items:center; gap:56px; }
+  .hero-txt { flex:1 1 460px; min-width:0; }
+  .hero-txt .eyebrow { color:var(--accent); }
+  .hero h1 { font-size:46px; line-height:1.25; font-weight:800; margin-bottom:24px; }
+  .hero p.lead { font-size:18px; line-height:1.75; color:#C8D2E0; margin-bottom:40px; }
+  .hero-btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .hero-img { flex:1 1 440px; min-width:0; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:var(--navy2); }
+  .hero-img img { width:100%; height:100%; object-fit:cover; }
+
+  /* stats */
+  .stats { padding:0; border-bottom:1px solid var(--line); }
+  .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat { padding:40px 28px; border-right:1px solid var(--line); }
+  .stat:last-child { border-right:0; }
+  .stat b { display:block; font-size:40px; font-weight:800; color:var(--navy); }
+  .stat span { display:block; margin-top:6px; font-size:15px; color:var(--gray); }
+
+  /* products */
+  .products { background:var(--bg); }
+  .sec-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:48px; }
+  .more { font-size:15px; font-weight:700; color:var(--navy); }
+  .more:hover { color:var(--accent-text); }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; transition:box-shadow .25s, transform .25s; display:block; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(14,34,64,.1); }
+  .card-img { aspect-ratio:4/3; background:#EEF1F5; display:flex; align-items:center; justify-content:center; padding:16px; }
+  .card-img img { width:100%; height:100%; object-fit:contain; }
+  .card-body { padding:24px; }
+  .tag { font-size:12px; font-weight:700; letter-spacing:1px; color:var(--accent-text); margin-bottom:8px; }
+  .card h3 { font-size:20px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+  .card p { font-size:15px; line-height:1.65; color:var(--gray); }
+
+  /* tech */
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+  .tech { border-top:3px solid var(--navy); padding-top:24px; }
+  .tech .no { font-size:14px; font-weight:700; color:var(--accent-text); margin-bottom:12px; }
+  .tech h3 { font-size:22px; font-weight:700; color:var(--navy); margin-bottom:12px; }
+  .tech p { font-size:15px; line-height:1.7; color:var(--gray); }
+
+  /* projects */
+  .projects { background:var(--navy); color:#fff; }
+  .projects .eyebrow { color:var(--accent); }
+  .projects .h2 { color:#fff; }
+  .pcard { background:var(--navy2); border-radius:12px; overflow:hidden; }
+  .pcard-img { aspect-ratio:16/10; background:#1C3A66; overflow:hidden; }
+  .pcard-img img { width:100%; height:100%; object-fit:cover; }
+  .pcard-body { padding:22px; }
+  .pcard-body small { display:block; font-size:13px; font-weight:700; color:var(--accent); margin-bottom:8px; }
+  .pcard-body b { display:block; font-size:18px; margin-bottom:6px; }
+  .pcard-body span { font-size:14px; color:#C8D2E0; }
+
+  /* certs */
+  .certs-in { display:flex; flex-wrap:wrap; gap:56px; }
+  .certs-txt { flex:1 1 320px; min-width:0; }
+  .certs-txt p { font-size:16px; line-height:1.75; color:var(--gray); margin:20px 0 28px; }
+  .certs-grid { flex:2 1 520px; min-width:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .cert { border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .cert b { display:block; font-size:16px; color:var(--navy); margin-bottom:4px; }
+  .cert span { font-size:13px; color:var(--gray); }
+  .cert-logos { margin-top:40px; text-align:center; }
+  .cert-logos img { display:inline-block; max-height:72px; width:auto; }
+
+  /* board + contact */
+  .board { padding-top:0; }
+  .board-in { display:flex; flex-wrap:wrap; gap:24px; }
+  .board-box { flex:1 1 360px; min-width:0; border:1px solid var(--line); border-radius:12px; padding:32px; }
+  .board-head { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--navy); padding-bottom:14px; margin-bottom:6px; }
+  .board-head h3 { font-size:18px; color:var(--navy); }
+  .board-head a { font-size:14px; color:var(--gray); }
+  .board-list { list-style:none; }
+  .board-list li a { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid #EEF1F5; font-size:15px; }
+  .board-list li a:hover { color:var(--accent-text); }
+  .board-list li a span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .board-list li a span:last-child { color:var(--gray); font-size:14px; flex-shrink:0; }
+  .board-empty { padding:14px 0; color:#8A94A3; font-size:14px; }
+  .cta { flex:1 1 360px; min-width:0; background:var(--accent); border-radius:12px; padding:40px; display:flex; flex-direction:column; justify-content:center; gap:16px; color:var(--navy); }
+  .cta h3 { font-size:28px; font-weight:800; line-height:1.35; }
+  .cta p { font-size:16px; line-height:1.7; }
+  .cta .hero-btns { margin-top:8px; }
+
+  /* footer */
+  footer { background:#0A1830; color:#AAB6C8; padding:56px 0; font-size:14px; line-height:1.8; }
+  .ft { display:flex; flex-wrap:wrap; gap:48px; justify-content:space-between; }
+  .ft > div { flex:1 1 240px; }
+  .ft b { display:block; color:#fff; margin-bottom:8px; }
+  .ft .ft-name { font-size:20px; font-weight:800; color:#fff; margin-bottom:12px; }
+
+  /* responsive */
+  @media (max-width:1024px) {
+    .grid4 { grid-template-columns:repeat(2,1fr); }
+    .stats-grid { grid-template-columns:repeat(2,1fr); }
+    .stat:nth-child(2) { border-right:0; }
+    .stat:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+  }
+  @media (max-width:860px) {
+    .hd nav { display:none; }
+    .grid3 { grid-template-columns:1fr; gap:32px; }
+    .hero h1 { font-size:36px; }
+    .h2 { font-size:28px; }
+    section { padding:72px 0; }
+  }
+  @media (max-width:560px) {
+    .wrap { padding:0 20px; }
+    .grid4, .certs-grid { grid-template-columns:1fr; }
+    .hd .btn { display:none; }
+    .hero { padding:56px 0; }
+    .hero h1 { font-size:30px; }
+    .stat { padding:28px 16px; }
+    .stat b { font-size:30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a href="index.html" class="hd-logo"><img src="img/new_logo_dark.png" alt="태일전기"></a>
+    <nav>
+      <a href="about.html">회사소개</a>
+      <a href="products.html">사업영역</a>
+      <a href="promo.html">홍보관</a>
+      <a href="contact.html">고객센터</a>
+    </nav>
+    <div class="hd-right">
+      <div class="lang-switcher" id="langSwitcher">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="lang-label">KO</span>
+        <div class="lang-dropdown">
+          <button class="lang-option active" data-lang="ko">🇰🇷 한국어</button>
+          <button class="lang-option" data-lang="en">🇺🇸 English</button>
+        </div>
+      </div>
+      <a href="contact.html#inquiry" class="btn btn-navy">견적 문의</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow">SINCE 2001 · 수배전반 전문 제조</p>
+      <h1>재난에도 멈추지 않는 전력,<br>태일전기가 만듭니다</h1>
+      <p class="lead">내진·면진 배전반과 스마트 감시 기술로 공공시설과 산업 현장의 전력 인프라를 지킵니다. 조달청 우수제품, 발전5사 정비적격업체.</p>
+      <div class="hero-btns">
+        <a href="products.html" class="btn btn-accent">제품 보기</a>
+        <a href="contact.html#inquiry" class="btn btn-line">관급·조달 문의</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="img/slide1.webp" alt="태일전기 수배전반"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>2001</b><span>설립 · 25년 업력</span></div>
+    <div class="stat"><b>9건</b><span>등록 특허 (내진·감시·스마트)</span></div>
+    <div class="stat"><b>우수제품</b><span>조달청 지정 (2021044)</span></div>
+    <div class="stat"><b>[ N ]건</b><span>누적 관급 납품</span></div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">PRODUCTS</p><h2 class="h2">주요 제품</h2></div>
+      <a href="products.html" class="more">제품 전체보기 →</a>
+    </div>
+    <div class="grid4">
+      <a href="products.html#switchboard" class="card">
+        <div class="card-img"><img src="img/prod_teukgopap.png" alt="특고압 배전반"></div>
+        <div class="card-body"><p class="tag">HIGH VOLTAGE</p><h3>특고압 배전반</h3><p>22.9kV 특고압 수전설비. 내진·면진 설계로 규모 8.3 지진에도 안정적인 전력 공급.</p></div>
+      </a>
+      <a href="products.html#switchboard" class="card">
+        <div class="card-img"><img src="img/prod_jeorap.png" alt="저압 배전반"></div>
+        <div class="card-body"><p class="tag">LOW VOLTAGE</p><h3>저압 배전반</h3><p>내진 구조와 스마트 계측으로 각 부하에 안전하게 전력을 분배합니다.</p></div>
+      </a>
+      <a href="products.html#switchboard" class="card">
+        <div class="card-img"><img src="img/prod_motor.png" alt="전동기 제어반"></div>
+        <div class="card-body"><p class="tag">MOTOR CONTROL</p><h3>전동기 제어반</h3><p>지진 시에도 기동·정지·보호 기능이 정상 작동하는 내진 설계.</p></div>
+      </a>
+      <a href="products.html#switchboard" class="card">
+        <div class="card-img"><img src="img/prod_bunjeon.png" alt="분전반"></div>
+        <div class="card-body"><p class="tag">DISTRIBUTION</p><h3>분전반</h3><p>말단 부하의 전력 공급 안정성을 확보하는 내진 구조 분전반.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">TECHNOLOGY</p>
+    <h2 class="h2" style="margin-bottom:48px">태일전기만의 기술</h2>
+    <div class="grid3">
+      <div class="tech"><p class="no">01</p><h3>내진·면진 배전반</h3><p>진동저감장치를 내장해 지진 발생 시에도 전력 공급을 유지합니다. 내진구조 수배전반 특허(제10-2597342호) 보유.</p></div>
+      <div class="tech"><p class="no">02</p><h3>IR 무전원 감시 센서</h3><p>별도 전원 없이 부스바의 온도·단선·결상을 실시간 감지해 전기화재를 예방합니다.</p></div>
+      <div class="tech"><p class="no">03</p><h3>스마트 상태표시 시스템</h3><p>배전반 상태를 화면과 음성 경보로 알려 현장 대응 시간을 줄입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="projects">
+  <div class="wrap">
+    <p class="eyebrow">REFERENCES</p>
+    <h2 class="h2" style="margin-bottom:48px">주요 납품 실적</h2>
+    <div class="grid3">
+      <div class="pcard"><div class="pcard-img"><img src="img/about_circle2.webp" alt="납품 현장"></div><div class="pcard-body"><small>[연도] · [발주처]</small><b>[현장명]</b><span>[납품 제품]</span></div></div>
+      <div class="pcard"><div class="pcard-img"><img src="img/about_circle3.webp" alt="납품 현장"></div><div class="pcard-body"><small>[연도] · [발주처]</small><b>[현장명]</b><span>[납품 제품]</span></div></div>
+      <div class="pcard"><div class="pcard-img"><img src="img/about_circle4.webp" alt="납품 현장"></div><div class="pcard-body"><small>[연도] · [발주처]</small><b>[현장명]</b><span>[납품 제품]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="certs-in">
+      <div class="certs-txt">
+        <p class="eyebrow">CERTIFICATIONS</p>
+        <h2 class="h2">공인된 품질과 기술력</h2>
+        <p>조달청 우수제품, 성능인증, 국제표준 인증으로 관급 현장이 요구하는 기준을 충족합니다.</p>
+        <a href="promo.html" class="more">인증서·특허증 전체보기 →</a>
+      </div>
+      <div class="certs-grid">
+        <div class="cert"><b>조달청 우수제품</b><span>제2021044호</span></div>
+        <div class="cert"><b>우수조달 공동상표</b><span>배전반·전동기제어반·분전반</span></div>
+        <div class="cert"><b>성능인증</b><span>중소벤처기업부 (23-CBD0450)</span></div>
+        <div class="cert"><b>MAS 다수공급자계약</b><span>폐쇄형배전반 등 3품목</span></div>
+        <div class="cert"><b>ISO 9001 · 14001 · 45001</b><span>품질·환경·안전보건</span></div>
+        <div class="cert"><b>발전5사 정비적격업체</b><span>고압·저압</span></div>
+        <div class="cert"><b>Inno-Biz · 벤처기업</b><span>기술혁신형 중소기업</span></div>
+        <div class="cert"><b>특허 9건</b><span>내진·감시·스마트 배전반</span></div>
+      </div>
+    </div>
+    <div class="cert-logos"><img src="img/cert_logos_new.png" alt="인증"></div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="wrap board-in">
+    <div class="board-box">
+      <div class="board-head"><h3>공지사항</h3><a href="contact.html#tab-notice">더보기 →</a></div>
+      <ul class="board-list" id="noticeList"></ul>
+      <div class="board-head" style="margin-top:28px"><h3>채용공고</h3><a href="contact.html#tab-recruit">더보기 →</a></div>
+      <ul class="board-list" id="recruitList"></ul>
+    </div>
+    <div class="cta">
+      <h3>관급·조달 납품,<br>설계 단계부터 함께합니다</h3>
+      <p>제품 사양 검토부터 견적, 착수·납품 서류까지 사업본부가 직접 대응합니다.</p>
+      <div class="hero-btns">
+        <a href="contact.html#inquiry" class="btn btn-navy">1:1 문의하기</a>
+        <a href="contact.html#download" class="btn btn-white">카탈로그 다운로드</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <div><p class="ft-name">태일전기(주)</p><p>대표이사 : 여규철</p><p>COPYRIGHT © TAEILELEC. ALL RIGHTS RESERVED.</p></div>
+    <div><b>본사</b><p>인천시 검단구 원당대로 480번길 6-11</p><p>대표전화 032-568-7051~3 · FAX 032-568-7054</p></div>
+    <div><b>사업본부</b><p>경기 성남시 분당구 야탑로 338, 201호</p><p>대표전화 070-4130-1261 · FAX 031-781-1263</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function render(id, key, isRecruit){
+    var el = document.getElementById(id); if (!el) return;
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){}
+    if (!items.length) { el.innerHTML = '<li class="board-empty">' + (isRecruit ? '등록된 채용공고가 없습니다.' : '등록된 공지사항이 없습니다.') + '</li>'; return; }
+    el.innerHTML = items.slice(0, 3).map(function(n){
+      var badge = isRecruit ? (n.status === 'on' ? ' [채용중]' : ' [마감]') : '';
+      return '<li><a href="contact.html#' + (isRecruit ? 'tab-recruit' : 'tab-notice') + '"><span>' + n.title + badge + '</span><span>' + (n.date || '') + '</span></a></li>';
+    }).join('');
+  }
+  render('noticeList', 'taeil_notices', false);
+  render('recruitList', 'taeil_recruits', true);
+})();
+</script>
+<script src="i18n.js?v=20261130"></script>
+</body>
+</html>
