@@ -2289,43 +2289,6 @@ function setClientFilter(type, btn) {
   track.style.animation = 'slide 30s linear infinite';
 }
 
-// ── 언어 전환 ──
-const langSwitcher = document.getElementById('langSwitcher');
-const langLabel = langSwitcher.querySelector('.lang-label');
-const langOptions = langSwitcher.querySelectorAll('.lang-option');
-let currentLang = 'ko';
-
-langSwitcher.addEventListener('click', (e) => {
-  if (e.target.classList.contains('lang-option')) return;
-  langSwitcher.classList.toggle('open');
-});
-
-langOptions.forEach(btn => {
-  btn.addEventListener('click', () => {
-    currentLang = btn.dataset.lang;
-    langLabel.textContent = currentLang === 'ko' ? 'KO' : 'EN';
-    langOptions.forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
-    langSwitcher.classList.remove('open');
-    // 모든 [data-ko][data-en] 요소 텍스트 교체
-    document.querySelectorAll('[data-ko][data-en]').forEach(el => {
-      // 자식 요소가 없는 경우만 텍스트 교체 (링크 텍스트 등)
-      const text = currentLang === 'ko' ? el.dataset.ko : el.dataset.en;
-      // 텍스트 노드만 교체 (하위 span 등 유지)
-      for (const node of el.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-          node.textContent = text;
-          break;
-        }
-      }
-    });
-  });
-});
-
-// 외부 클릭 시 닫기
-document.addEventListener('click', (e) => {
-  if (!langSwitcher.contains(e.target)) langSwitcher.classList.remove('open');
-});
-
 // ── 서브메뉴 바 ──
 const headerEl = document.querySelector('header');
 const subNavBar = document.getElementById('subNavBar');
@@ -2445,5 +2408,6 @@ subNavBar.addEventListener('mouseleave', hideSubNav);
   });
 })();
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
