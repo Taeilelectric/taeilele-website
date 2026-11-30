@@ -1464,50 +1464,6 @@ function showHistTab(id) {
 
 </footer>
 <script>
-// ── 언어 전환 ──
-const langSwitcher = document.getElementById("langSwitcher");
-const langLabel = langSwitcher.querySelector(".lang-label");
-const langOptions = langSwitcher.querySelectorAll(".lang-option");
-let currentLang = localStorage.getItem("taeil_lang") || "ko";
-
-// 초기 언어 적용
-function applyLang(lang) {
-  currentLang = lang;
-  langLabel.textContent = lang === "ko" ? "KO" : "EN";
-  langOptions.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-  localStorage.setItem("taeil_lang", lang);
-  document.querySelectorAll("[data-ko][data-en]").forEach(el => {
-    const text = lang === "ko" ? el.dataset.ko : el.dataset.en;
-    for (const node of el.childNodes) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-        node.textContent = text;
-        break;
-      }
-    }
-  });
-}
-
-langSwitcher.addEventListener("click", (e) => {
-  if (e.target.classList.contains("lang-option")) return;
-  langSwitcher.classList.toggle("open");
-});
-
-langOptions.forEach(btn => {
-  btn.addEventListener("click", () => {
-    applyLang(btn.dataset.lang);
-    langSwitcher.classList.remove("open");
-  });
-});
-
-document.addEventListener("click", (e) => {
-  if (!langSwitcher.contains(e.target)) langSwitcher.classList.remove("open");
-});
-
-// 페이지 로드시 저장된 언어 적용
-window.addEventListener("DOMContentLoaded", () => {
-  if (currentLang === "en") applyLang("en");
-});
-</script><script>
 // ── 햄버거 메뉴 ──
 (function(){
   var btn = document.getElementById('hamBtn');
@@ -1644,5 +1600,6 @@ if (subNavBar) {
 })();
 
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
